@@ -396,6 +396,14 @@ bool _M328P_ADC::readingReady()
     */
     return _adcdone;
 }
+bool _M328P_ADC::sampleReady()
+{
+    return readingReady();
+}
+bool _M328P_ADC::available
+{
+    return readingReady();
+}
 
 
 

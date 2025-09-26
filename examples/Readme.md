@@ -4,7 +4,7 @@
 ## Median Filter
 
 The median filter is a low computation way to remove "spikes" from your data,
-in the normal case that it is changing smoothly, but is occasionally subject
+in the normal case that a signal is changing smoothly, but is occasionally subject
 to wild readings caused by electrical interference or bad connections.
 
 ### Read LDR

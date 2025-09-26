@@ -128,7 +128,7 @@ public:
     void singleReadingMode(void);
 
     // Set the ADC to take samples continuously.
-    // After first startReadinge(), can use getLastReading() repeatedly.
+    // After first startReading(), can use getLastReading() repeatedly.
     // The ADC still takes 27 or more microseconds per sample, though, so
     // you'll just get the same sample if you re-read before it's done the next.
     // (See "When will the ADC finish? below.)
@@ -141,9 +141,17 @@ public:
     // Can use this with RTC 32 kHz output or GPS PPS output.
     void triggerOnInterrupt0(void);
 
+    // Timer 0 overflow. Arduino uses this for millis(), setting Timer 0 to
+    // overflow every 1024 microseconds in "Wiring.c".
+    // So this can be used to get readings at a rate of 976.5625 sa/sec.
     void triggerOnTimer0Overflow(void);
 
+    // You'll probably need to set this up by setting timer 1 contorl registers.
     void triggerOnTimer1CompareB(void);
+
+    // The TimerOne library can be used to set the period for Timer 1 overflow.
+    // Several versions around; Paul Stoffregen (pjrc) has a CC-BY licensed
+    // version at https://github.com/PaulStoffregen/TimerOne
     void triggerOnTimer1Overflow(void);
 
 
@@ -171,6 +179,8 @@ public:
 
     // 2. See if the ADC has finished processing a reading.
     bool readingReady(void);
+    bool sampleReady(void);
+    bool available(void);       // Synonym
 
 
 

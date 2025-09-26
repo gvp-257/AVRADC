@@ -81,15 +81,9 @@ In Arduino you get to choose Scale with the `analogReference(...)` function, and
 
 There is one speed (`speed1x`), on an Uno there is one precision (0 to 1023 in an `int`), you have to tell it to take every reading--the ADC can't automatically take readings based on an event, you have to wait for the ADC every time, and you can't turn it off.
 
-Analog Control Panel lets you choose.
+Analog Control Panel lets you choose speed, starting, and signaling; and it lets you turn the ADC off when you don't want it.
 
-The bad news is that you can't choose anything you want for each of these things. You can only choose from the options that the hardware designers gave us.  Still, at least you can get some choice.
-
-### A Look Ahead
-
-With those concepts covered, we can look at the functions in Analog Control Panel. First up there is a summary, listing the functions of Analog Control Panel according to the seven S categories, then a more code-like usage reference. But first of all, an intermission. Here's a picture of a cat:-
-
-![Photo of a cat, public domain](cat-publicdomain.jpg)
+The bad news is that you can't choose anything you want. You can only choose from the options that the hardware designers gave us.  Still, at least you can get some choice.
 
 
 ## ANALOG CONTROL PANEL SUMMARY
@@ -120,7 +114,7 @@ long, like reading a real-time clock module over I2C.
 
   * **Continuous background readings**: `freeRunningMode()`.  After `startReading()`, just use `getLastReading()` when desired: there will always be one ready. If you read too quickly though, it will be the same one as last time.
 
-  * **Auto-triggering**: take samples at precise times/rates. `triggerOnInterrupt0()` - use with GPS PPS pin (pulse-per-second) or other external pulse source on pin 2. `triggerOnInputCapture()`: advanced, triggers the ADC on an input capture event on pin 8. There's no way to set that up in the core Arduino language, but there might be a library. Similarly for `triggerOnTimer1CompareB()`: triggers on the internal Timer1 hardware reaching a specified value. You must configure the timer yourself.
+  * **Auto-triggering**: take samples at precise times/rates. `triggerOnInterrupt0()` - use with GPS PPS pin (pulse-per-second) or other external pulse source on pin 2. `triggerOnTimer0Overflow()`: Arduino uses Timer 0 for `millis()`. It overflows every 1024 microseconds, so this can be used to get samples at the rate of 976.5625 samples per second. `triggerOnTimer1Overflow()`: the TimerOne library can be used to set the sample period in microseconds. `triggerOnInputCapture()`: advanced, triggers the ADC on an input capture event on pin 8. There's no way to set that up in the core Arduino language, but there might be a library. Similarly for `triggerOnTimer1CompareB()`: triggers on the internal Timer 1 hardware reaching a specified value. You must configure the timer yourself.
 
   * **"ADC Conversion Complete" interrupt handling**: define a function to get the ADC reading as soon as it's done, and control when that function is used. `interruptOnDone()` and `noInterruptOnDone()` to enable/disable the interrupt; `attachDoneInterruptFunction(function-name)`, `detachDoneInterruptFunction()` to set the function to be called when the ADC has done the reading.
 
@@ -250,9 +244,19 @@ Start a sample when the INTF0 flag bit in the EIFR register is first set by a ch
 Start taking a sample when an input capture event occurs. (Advanced: no functionality in the base Arduino system.)
 
 
-    InternalADC.triggerOnTimer1CompareB(), triggerOnTimer1Overflow()
+    InternalADC.triggerOnTimer0Overflow()
+
+Arduino uses timer 0 for `millis()`. It overflows every 1024 microseconds, so this function can be used to get a stream of ADC readings at the rate of 976.5625 samples per second.
+
+
+    InternalADC.triggerOnTimer1CompareB()
 
 You can configure Timer1 to count at various rates and use these modes to take regular readings. (Advanced: no functionality in the base Arduino system.)
+
+
+    InternalADC.triggerOnTimer1Overflow()
+
+The [TimerOne library](https://github.com/PaulStoffregen/TimerOne) can be used to set the overflow period (inverse of the sample rate) for Timer 1.
 
 
 
