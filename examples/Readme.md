@@ -1,12 +1,6 @@
 ## Analog Control Panel Examples
 
 
-## Median Filter
-
-The median filter is a low computation way to remove "spikes" from your data,
-in the normal case that a signal is changing smoothly, but is occasionally subject
-to wild readings caused by electrical interference or bad connections.
-
 ### Read LDR
 
 Basic example, reading the voltage at the junction of an LDR and ordinary resistor to estimate light level.
@@ -20,6 +14,17 @@ Shows the `getSupplyVoltage()` and `setInternalReference()` functions. The latte
 ### Measure Internal Reference
 
 Puts the internal reference voltage on the "AREF" pin so you can measure it with a multi-meter.
+
+## Median Filter
+
+The median filter is a low computation way to remove "spikes" from your data,
+in the common case that a signal is changing smoothly, but readings occasionally
+go wild because of electrical interference or bad connections.
+
+## Exponential Smoothing
+
+[Exponential Smoothing](https://en.wikipedia.org/wiki/Exponential_smoothing), also called exponential moving average, is a kind of moving average with adjustable weighting for the average of readings so far (the past) versus the new reading (the present). Most data series seem to give good results with a weighting of around 90% on the past, 10% on the present. It has low RAM requirements compared to other techniques.
+
 
 ### Measure Capacitor
 
